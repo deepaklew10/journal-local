@@ -39,6 +39,8 @@
 
 - Keep the setup command you used, including `npx` or `bunx`, when suggesting how to retry a failed Hopper installation. [#26753](https://github.com/morluto/rea/pull/26753)
 
+- Keep the checks you asked for when repeating `rea doctor --skill=false`, with or without a target path. [#26803](https://github.com/morluto/rea/pull/26803) Thanks @XiaoBinGan.
+
 - Have `rea doctor` explain when this computer cannot run REA and show how to repeat the requested checks on another computer. [#26704](https://github.com/morluto/rea/pull/26704)
 
 - Preserve cancellation and completed systemd journal header pages when the reader fails to close. Keep cleanup available for retry. [#1065](https://github.com/morluto/rea/issues/1065).
@@ -1262,6 +1264,8 @@
 
 - Keep unselected values from filtered CSV and TSV rows out of their metadata while preserving adjacent context. [#24014](https://github.com/morluto/rea/pull/24014). Thanks @ShuaixinHuang.
 
+- Keep node page offsets off CSV and TSV exports of `procedures` and `unknowns` in `trace-native-values`. These tables span all node pages. [#26800](https://github.com/morluto/rea/pull/26800) Thanks @2SinceJuly.
+
 - Keep the next page cursor, continuation flag and match count in CSV and TSV export metadata. [#23129](https://github.com/morluto/rea/pull/23129). Thanks @Plastic-time.
 
 - Keep the text, data and relocations of a compressed bFLT executable when bytes follow its gzip stream, and report those bytes instead of joining a second stream or skipping zero padding. [#23338](https://github.com/morluto/rea/pull/23338). Thanks @Plastic-time.
@@ -1616,6 +1620,8 @@
 - Keep NuGet package members ending in `.rels` in their folder role unless they sit directly in a `_rels/` folder or under `package/`. Thanks @mvanhorn.
 
 - Stop reading NuGet dependency declarations when a fresh MCP package inspection is cancelled. [#1065](https://github.com/morluto/rea/issues/1065).
+
+- List missing or blank required fields in decoded NuGet manifests while keeping the other metadata and ZIP inventory. [#25802](https://github.com/morluto/rea/pull/25802). Thanks @ShuaixinHuang.
 
 - Stop counting retained NuGet dependency groups when an MCP summary is cancelled. A retry returns the full counts for the same Evidence. [#1065](https://github.com/morluto/rea/issues/1065).
 
@@ -4434,6 +4440,8 @@
 
 - Index collection templates once per state document when validating environment entities. [#20052](https://github.com/morluto/rea/pull/20052) Thanks @Plastic-time.
 - Save the Kuna executable path with `rea config --set REA_KUNA_COMMAND=/absolute/path/to/kuna`. An environment value still takes precedence. [#19151](https://github.com/morluto/rea/pull/19151). Thanks @SlappeHaring.
+
+- Recognize `buildCrossTargeting` as a NuGet build folder and preserve its original spelling in the package inventory. [#25924](https://github.com/morluto/rea/pull/25924) Thanks @pedrocormann.
 
 - Report partial Debian package coverage when non-zero bytes follow the control or data tar end marker, and preserve that limitation if a later member fails to parse. [#19322](https://github.com/morluto/rea/pull/19322). Thanks @PCTEJA.
 
